@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gyanmanjari Brand Guideline</title>
+  <link rel="stylesheet" href="css/brand.css">
+  <style>
+    main { padding-block: var(--gm-space-5); }
+    section { margin-top: var(--gm-space-5); }
+    .grid { display: grid; gap: var(--gm-space-2); grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+    .logos { background: var(--gm-navy); padding: var(--gm-space-2); border-radius: var(--gm-radius-sm); }
+    .logos img { width: 100%; border-radius: var(--gm-radius-sm); }
+    .swatch { text-align: left; font: inherit; cursor: pointer; color: inherit; }
+    .swatch i { display: block; height: 96px; border-radius: var(--gm-radius-sm); background: var(--c); margin-bottom: var(--gm-space-1); }
+    .swatch strong, .swatch span { display: block; }
+    .aa { font-size: 3.5rem; line-height: 1.2; color: var(--gm-indigo); margin: 0; }
+    .pair { padding: var(--gm-space-3); border-radius: var(--gm-radius-md); font-weight: 600; }
+    .actions { display: flex; flex-wrap: wrap; gap: var(--gm-space-2); }
+  </style>
+</head>
+<body>
+<main class="gm-container">
+  <p class="gm-eyebrow">Visual language</p>
+  <h1>How Gyanmanjari looks</h1>
+
+  <section aria-labelledby="logo">
+    <h2 id="logo">Logo variants</h2>
+    <div class="grid logos">
+      <img src="assets/logo-navy.png" alt="Gyanmanjari logo on navy">
+      <img src="assets/logo-white.png" alt="Gyanmanjari logo in indigo on white">
+      <img src="assets/logo-indigo.png" alt="Gyanmanjari logo on indigo">
+      <img src="assets/logo-orange.png" alt="Gyanmanjari logo on orange">
+      <img src="assets/logo-mono.png" alt="Gyanmanjari logo in black">
+    </div>
+    <p>Preview crops only. Use the official SVG files on the live page.</p>
+  </section>
+
+  <section aria-labelledby="colour">
+    <h2 id="colour">Colour palette</h2>
+    <p>Select a colour to copy its hex code. <span id="status" role="status"></span></p>
+    <div class="grid" id="swatches"></div>
+  </section>
+
+  <section aria-labelledby="type">
+    <h2 id="type">Typography</h2>
+    <div class="grid">
+      <div class="gm-card">
+        <p class="aa" style="font-family:var(--gm-font-display)">Aa</p>
+        <h3>Adobe Garamond</h3><p>Headlines. EB Garamond is the web fallback.</p>
+      </div>
+      <div class="gm-card">
+        <p class="aa">Aa</p>
+        <h3>Poppins</h3><p>Body text, buttons, forms and labels.</p>
+      </div>
+      <div class="gm-card">
+        <p class="aa" lang="gu">અ आ</p>
+        <h3>Hind Vadodara</h3><p>Gujarati. Hindi uses its sister font, Hind.</p>
+        <p><span lang="gu">જ્ઞાનમંજરી</span> · <span lang="hi">ज्ञानमंजरी</span></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="contrast">
+    <h2 id="contrast">Approved colour pairs</h2>
+    <div class="grid">
+      <div class="pair" style="background:var(--gm-indigo);color:#fff">White on indigo · 7.8:1</div>
+      <div class="pair" style="background:var(--gm-crimson);color:#fff">White on crimson · 5.0:1</div>
+      <div class="pair" style="background:var(--gm-orange);color:var(--gm-navy)">Navy on orange · 5.7:1</div>
+      <div class="pair" style="background:var(--gm-cream);color:var(--gm-charcoal)">Charcoal on cream · 8.2:1</div>
+    </div>
+    <p>Avoid small white text on orange (2.8:1) and small orange text on cream (2.5:1).</p>
+  </section>
+
+  <section aria-labelledby="buttons">
+    <h2 id="buttons">Buttons</h2>
+    <div class="actions">
+      <button type="button" class="gm-btn gm-btn--primary">Apply now</button>
+      <button type="button" class="gm-btn gm-btn--secondary">Download brochure</button>
+      <button type="button" class="gm-btn gm-btn--outline">Talk to a counsellor</button>
+    </div>
+  </section>
+</main>
+<script src="js/brand-guide.js"></script>
+</body>
+</html>

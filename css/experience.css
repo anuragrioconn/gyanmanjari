@@ -1,0 +1,51 @@
+.experience { padding-block: 5rem; background: radial-gradient(700px 450px at 100% 0%, rgb(244 121 41 / .16), transparent 70%), radial-gradient(700px 450px at 0% 100%, rgb(63 75 157 / .16), transparent 70%), var(--gm-cream); }
+.experience__intro { max-width: 46rem; }
+
+.videos { margin-top: 2rem; }
+.videos__bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.videos__count { margin: 0; color: var(--gm-ochre); font-weight: 600; font-size: .875rem; }
+.videos__nav { display: flex; gap: .5rem; }
+.videos__nav button { width: 48px; height: 48px; border: 0; border-radius: 50%; background: var(--gm-navy); color: #fff; font-size: 1.25rem; cursor: pointer; transition: background-color .2s, scale .2s; }
+.videos__nav button:hover:not(:disabled) { background: var(--gm-orange); color: #fff; scale: 1.08; }
+.videos__nav button:disabled { opacity: .35; cursor: default; }
+
+.videos__track { --gap: 1.5rem; --per-view: 3; display: flex; gap: var(--gap); margin: 0; padding: .5rem .25rem 1.5rem; list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.videos__track::-webkit-scrollbar { display: none; }
+.videos__track li { flex: 0 0 calc((100% - var(--gap) * (var(--per-view) - 1)) / var(--per-view)); scroll-snap-align: start; }
+
+/* Vertical (Shorts) card. Before playing: thumbnail and a play button. After: YouTube's own player and controls */
+.video { position: relative; width: 100%; aspect-ratio: 9 / 16; overflow: hidden; border-radius: 18px; background: linear-gradient(160deg, #3f4b9d, #1a2238); box-shadow: none; transition: translate .25s, box-shadow .25s; }
+.video:hover { translate: 0 -6px; box-shadow: 0 22px 44px rgb(26 34 56 / .35); }
+.video > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; scale: 1.35; transition: scale .5s; }
+.video:hover > img { scale: 1.45; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+.video__btn { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; padding: 0; border: 0; border-radius: inherit; background: linear-gradient(0deg, rgb(26 34 56 / .75), transparent 45%); color: #fff; cursor: pointer; }
+.video__label { position: absolute; left: 1.25rem; bottom: 1.1rem; font-weight: 600; font-size: 1rem; }
+.video__icon { display: grid; place-items: center; width: 76px; height: 76px; border-radius: 50%; background: var(--gm-orange); color: #fff; animation: video-pulse 2.4s infinite; transition: scale .25s; }
+.video__icon svg { width: 30px; height: 30px; fill: currentColor; }
+.video__btn:hover .video__icon { scale: 1.1; }
+
+/* Once playing, the button is gone and nothing covers YouTube's controls */
+.video[data-state="playing"] { translate: none; }
+.video[data-state="playing"] .video__btn { display: none; }
+
+.videos__progress { height: 4px; border-radius: 4px; background: rgb(26 34 56 / .12); }
+.videos__progress span { display: block; height: 100%; width: var(--p, 20%); border-radius: 4px; background: linear-gradient(90deg, var(--gm-indigo), var(--gm-orange)); transition: width .25s; }
+.experience :focus-visible { outline: 3px solid var(--gm-indigo); outline-offset: 3px; }
+.video__btn:focus-visible { outline-offset: -6px; outline-color: #fff; }
+
+@keyframes video-pulse { to { box-shadow: 0 0 0 16px rgb(244 121 41 / 0); } }
+
+@media (max-width: 1000px) {
+  .videos__track { --per-view: 2; }
+}
+@media (max-width: 640px) {
+  .experience { padding-block: 3rem; }
+  .videos__track { --per-view: 1; --gap: 1rem; }
+  .videos__track li { flex-basis: 78%; } /* next video peeks in, so people know to swipe */
+}
+@media (prefers-reduced-motion: reduce) {
+  .experience * { animation: none !important; transition: none !important; }
+  .videos__track { scroll-behavior: auto; }
+}

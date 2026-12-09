@@ -1,0 +1,39 @@
+.footer { padding-block: 2rem 1rem; background: linear-gradient(160deg, #232d63, var(--gm-navy)); color: #e8eaf6; font-size: .9rem; }
+.footer__row { display: grid; grid-template-columns: auto 1.3fr 1fr auto; gap: 2rem 2.5rem; align-items: center; }
+
+/* The logo is indigo, so it sits on a light plate */
+.footer__logo { display: block; width: 84px; padding: .5rem; border-radius: 14px; background: linear-gradient(180deg, #fff, var(--gm-cream)); }
+.footer__logo img { display: block; width: 100%; height: auto; }
+
+.footer address { font-style: normal; }
+.footer__contact { display: grid; gap: .75rem; }
+.footer__contact p { display: grid; gap: .15rem; margin: 0; }
+.footer a { color: #fff; text-decoration: none; }
+.footer__contact a, .footer__reach a:hover { color: #ffb27a; }
+.footer__contact a { font-size: .8rem; text-decoration: underline; text-underline-offset: 3px; }
+.footer a:hover { color: var(--gm-orange); }
+
+.footer__reach { display: grid; gap: .3rem; }
+.footer__label { margin: 0 0 .15rem; color: #ffb27a; font-weight: 700; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
+.footer__reach a { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .6rem; min-height: 28px; }
+.footer__reach small { color: #b8bde0; font-size: .75rem; }
+
+.footer__social { display: flex; gap: .6rem; margin: 0; padding: 0; list-style: none; }
+.footer__social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgb(255 255 255 / .1); transition: background .2s, translate .2s; }
+.footer__social a:hover { background: linear-gradient(135deg, #ff9d4d, var(--gm-orange)); translate: 0 -3px; }
+.footer__social a:hover svg { fill: var(--gm-navy); }
+.footer__social svg { width: 20px; height: 20px; fill: #fff; }
+
+.footer__legal { margin-block: 1.25rem 0; padding-top: .9rem; border-top: 1px solid rgb(255 255 255 / .14); color: #b8bde0; font-size: .8rem; }
+.footer :focus-visible { outline: 3px solid var(--gm-orange); outline-offset: 3px; border-radius: 6px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@media (max-width: 1000px) {
+  .footer__row { grid-template-columns: 1fr 1fr; align-items: start; }
+  .footer__logo, .footer__social { grid-column: span 1; }
+  .footer__social { justify-self: end; align-self: center; }
+}
+@media (max-width: 640px) {
+  .footer__row { grid-template-columns: 1fr; gap: 1.25rem; }
+  .footer__social { justify-self: start; }
+}

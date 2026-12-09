@@ -1,0 +1,111 @@
+/* Gyanmanjari brand tokens + base styles. Every page imports this file. */
+/* Self-hosted fonts: no third-party request, faster on mobile */
+@font-face { font-family: "EB Garamond"; font-weight: 500; font-display: swap; src: url("../assets/fonts/eb-garamond-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+20B9, U+2122, U+2192, U+2193; }
+@font-face { font-family: "EB Garamond"; font-weight: 600; font-display: swap; src: url("../assets/fonts/eb-garamond-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+20B9, U+2122, U+2192, U+2193; }
+@font-face { font-family: "Poppins"; font-weight: 400; font-display: swap; src: url("../assets/fonts/poppins-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+20B9, U+2122, U+2192, U+2193; }
+@font-face { font-family: "Poppins"; font-weight: 500; font-display: swap; src: url("../assets/fonts/poppins-latin-500-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+20B9, U+2122, U+2192, U+2193; }
+@font-face { font-family: "Poppins"; font-weight: 600; font-display: swap; src: url("../assets/fonts/poppins-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+20B9, U+2122, U+2192, U+2193; }
+@font-face { font-family: "Poppins"; font-weight: 700; font-display: swap; src: url("../assets/fonts/poppins-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+20B9, U+2122, U+2192, U+2193; }
+@font-face { font-family: "Hind Vadodara"; font-weight: 400; font-display: swap; src: url("../assets/fonts/hind-vadodara-gujarati-400-normal.woff2") format("woff2"); unicode-range: U+0964-0965, U+0A80-0AFF, U+200C-200D, U+20B9, U+25CC; }
+@font-face { font-family: "Hind Vadodara"; font-weight: 600; font-display: swap; src: url("../assets/fonts/hind-vadodara-gujarati-600-normal.woff2") format("woff2"); unicode-range: U+0964-0965, U+0A80-0AFF, U+200C-200D, U+20B9, U+25CC; }
+@font-face { font-family: "Hind"; font-weight: 400; font-display: swap; src: url("../assets/fonts/hind-devanagari-400-normal.woff2") format("woff2"); unicode-range: U+0900-097F, U+200C-200D, U+20B9, U+25CC, U+A8E0-A8FF; }
+@font-face { font-family: "Hind"; font-weight: 600; font-display: swap; src: url("../assets/fonts/hind-devanagari-600-normal.woff2") format("woff2"); unicode-range: U+0900-097F, U+200C-200D, U+20B9, U+25CC, U+A8E0-A8FF; }
+
+:root {
+  /* Core palette (from the brand sheet) */
+  --gm-indigo: #3f4b9d;   /* Authority */
+  --gm-crimson: #FF7043;  /* Excellence */
+  --gm-orange: #da2128;   /* Clarity */
+  --gm-charcoal: #474749; /* Text */
+
+  /* Supporting colours (sampled from the sheet) */
+  --gm-navy: #1a2238;
+  --gm-cream: #f7f2e8;
+  --gm-paper: #fffdf8;
+  --gm-ochre: #da2128;    /* eyebrow labels */
+
+  /* Type */
+  --gm-font-display: "Poppins", "Hind Vadodara", "Hind", Georgia, serif;
+  --gm-font-body: "Poppins", "Hind Vadodara", "Hind", system-ui, sans-serif;
+  --gm-font-indic: "Hind Vadodara", "Hind", sans-serif;
+
+  --gm-text-h1: clamp(2.25rem, 1.5rem + 3.2vw, 4rem);
+  --gm-text-h2: clamp(1.75rem, 1.35rem + 1.7vw, 2.75rem);
+  --gm-text-h3: 1.375rem;
+  --gm-text-body: 1rem;
+  --gm-text-small: .875rem;
+
+  /* Spacing, shape, depth */
+  --gm-space-1: .5rem;
+  --gm-space-2: 1rem;
+  --gm-space-3: 1.5rem;
+  --gm-space-4: 2.5rem;
+  --gm-space-5: 4rem;
+  --gm-radius-sm: 8px;
+  --gm-radius-md: 12px;
+  --gm-shadow: 0 10px 30px rgb(26 34 56 / .08);
+  --gm-width: 1140px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--gm-cream);
+  color: var(--gm-charcoal);
+  font: 400 var(--gm-text-body)/1.65 var(--gm-font-body);
+}
+
+img { max-width: 100%; display: block; }
+
+h1, h2, h3 {
+  margin: 0 0 var(--gm-space-2);
+  color: var(--gm-navy);
+  font-family: var(--gm-font-display);
+  font-weight: 500;
+  line-height: 1.15;
+}
+h1 { font-size: var(--gm-text-h1); }
+h2 { font-size: var(--gm-text-h2); font-weight: 600; }
+h3 { font-size: var(--gm-text-h3); }
+
+:lang(gu), :lang(hi) { font-family: var(--gm-font-indic); line-height: 1.7; }
+
+.gm-container { width: min(100% - 2rem, var(--gm-width)); margin-inline: auto; }
+
+.gm-eyebrow {
+  margin: 0 0 var(--gm-space-1);
+  color: var(--gm-ochre);
+  font-size: var(--gm-text-small);
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--gm-orange);
+}
+
+.gm-card {
+  background: var(--gm-paper);
+  border: 1px solid #ece4d3;
+  border-radius: var(--gm-radius-md);
+  padding: var(--gm-space-3);
+}
+
+.gm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: .75rem 1.5rem;
+  border: 2px solid transparent;
+  border-radius: var(--gm-radius-sm);
+  font: 600 var(--gm-text-body)/1.2 var(--gm-font-body);
+  text-decoration: none;
+  cursor: pointer;
+}
+/* Navy on orange: white on orange fails contrast (2.76:1) */
+.gm-btn--primary { background: var(--gm-orange); color: #fff; }
+.gm-btn--secondary { background: var(--gm-indigo); color: #fff; }
+.gm-btn--outline { border-color: var(--gm-indigo); color: var(--gm-indigo); background: transparent; }
+.gm-btn:hover { filter: brightness(1.07); }
+
+:focus-visible { outline: 3px solid var(--gm-indigo); outline-offset: 3px; }
