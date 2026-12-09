@@ -603,7 +603,11 @@
     const last = Math.min(VIDEO_IDS.length, first + perView - 1);
     prev.disabled = track.scrollLeft < 4;
     next.disabled = track.scrollLeft > max - 4;
-    count.textContent = first === last ? `Video ${first} of ${VIDEO_IDS.length}` : `Videos ${first}-${last} of ${VIDEO_IDS.length}`;
+    if (count) {
+  count.textContent = first === last
+    ? `Video ${first} of ${VIDEO_IDS.length}`
+    : `Videos ${first}-${last} of ${VIDEO_IDS.length}`;
+}
     bar.style.setProperty('--p', `${Math.max(10, (last / VIDEO_IDS.length) * 100)}%`);
   };
   track.addEventListener('scroll', update, { passive: true });
@@ -611,44 +615,38 @@
   update();
 })();
 
+
+
 // Gallery: filter chips and photo viewer
 (() => {
   const grid = document.querySelector('.gallery__grid');
   const viewer = document.querySelector('.lightbox');
   if (!grid || !viewer) return;
 
-  // Swap src for the real photos when you have them (keep category names the same)
+  // [category, caption, photo path]. Paths have no leading slash, so they work on GitHub Pages too
   const PHOTOS = [
-    ['academic', 'Academic block', '/assets/gallery/Academic Block.webp'], ['sports', 'Sports Ground', '/assets/gallery/Sports Ground.webp'], ['labs', 'Physics laboratory', 'assets/gallery/Physics Lab.webp'],
-    ['residential', 'Residential rooms', '/assets/gallery/Residential Rooms.webp'], ['classrooms', 'Smart classroom', '/assets/gallery/Smart Classroom.webp'], ['dining', 'Dining hall', '/assets/gallery/Dinning Hall.webp'],
-    ['academic', 'Library and study area', '/assets/gallery/Reading Room.webp'], ['labs', 'Chemistry laboratory', '/assets/gallery/Chemistry Hall.webp'], ['sports', 'Cricket Ground', '/assets/gallery/Cricket Turf.webp'],
-    ['classrooms', 'Lecture hall', '/assets/gallery/Lecture Hall.webp'], ['residential', 'Hostel Common Room', '/assets/gallery/Hostel Common Room.webp'], ['dining', 'Hygienic kitchen', '/assets/gallery/Hygenic Kitchen.webp'],
+    ['academic', 'Academic block', 'assets/gallery/Academic Block.webp'],
+    ['sports', 'Sports ground', 'assets/gallery/Sports Ground.webp'],
+    ['labs', 'Physics laboratory', 'assets/gallery/Physics Lab.webp'],
+    ['residential', 'Residential rooms', 'assets/gallery/Residential Rooms.webp'],
+    ['classrooms', 'Smart classroom', 'assets/gallery/Smart Classroom.webp'],
+    ['dining', 'Dining hall', 'assets/gallery/Dinning Hall.webp'],
+    ['academic', 'Library and study area', 'assets/gallery/Reading Room.webp'],
+    ['labs', 'Chemistry laboratory', 'assets/gallery/Chemistry Hall.webp'],
+    ['sports', 'Cricket ground', 'assets/gallery/Cricket Turf.webp'],
+    ['classrooms', 'Lecture hall', 'assets/gallery/Lecture Hall.webp'],
+    ['residential', 'Hostel common room', 'assets/gallery/Hostel Common Room.webp'],
+    ['dining', 'Hygienic kitchen', 'assets/gallery/Hygenic Kitchen.webp'],
   ];
-  // Placeholder pictures drawn in code. Replace with e.g. `assets/gallery/lab-1.webp` per photo
-  const COLORS = { academic: ['#3f4b9d', '#1a2238'], labs: ['#da2128', '#5a1020'], classrooms: ['#f47929', '#9a5518'], residential: ['#3f4b9d', '#da2128'], dining: ['#f47929', '#da2128'], sports: ['#1a2238', '#3f4b9d'] };
-  const placeholder = (category, title) => 'data:image/svg+xml,' + encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${COLORS[category][0]}"/><stop offset="1" stop-color="${COLORS[category][1]}"/></linearGradient></defs><rect width="1200" height="900" fill="url(#g)"/><text x="600" y="460" font-family="sans-serif" font-size="48" text-anchor="middle" fill="#fff">${title}</text></svg>`);
 
   PHOTOS.forEach(([category, title, src]) => {
-  const item = document.createElement('li');
-
-  item.dataset.category = category;
-
-  item.innerHTML = `
-    <button type="button" aria-label="View photo: ${title}">
-      <img
-        src="${src}"
-        alt="${title}"
-        loading="lazy"
-        width="1200"
-        height="900"
-      >
-      <span>${title}</span>
-    </button>
-  `;
-
-  grid.append(item);
-});
+    const item = document.createElement('li');
+    item.dataset.category = category;
+    item.innerHTML = `<button type="button" aria-label="View photo: ${title}">
+      <img src="${encodeURI(src)}" alt="${title}" loading="lazy" width="1200" height="900">
+      <span>${title}</span></button>`;
+    grid.append(item);
+  });
 
   const tiles = [...grid.children];
   const visible = () => tiles.filter((tile) => !tile.hidden);
@@ -686,6 +684,7 @@
     if (event.key === 'ArrowRight') show(current + 1);
   });
 })();
+
 
 // Footer: current year
 document.getElementById('year')?.replaceChildren(new Date().getFullYear());

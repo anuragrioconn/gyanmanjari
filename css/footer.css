@@ -2,7 +2,7 @@
 .footer__row { display: grid; grid-template-columns: auto 1.3fr 1fr auto; gap: 2rem 2.5rem; align-items: center; }
 
 /* The logo is indigo, so it sits on a light plate */
-.footer__logo { display: block; width: 84px; padding: .5rem; border-radius: 14px; background: linear-gradient(180deg, #fff, var(--gm-cream)); }
+.footer__logo { display: block; width: 84px; padding: .5rem; border-radius: 14px; background: transparent; }
 .footer__logo img { display: block; width: 100%; height: auto; }
 
 .footer address { font-style: normal; }

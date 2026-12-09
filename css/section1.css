@@ -51,7 +51,7 @@ html { scroll-behavior: smooth; }
 .intro .reg { animation-delay: .25s; }
 
 .intro__eyebrow { margin: 0 0 .75rem; color: #ffb27a; font-size: .8125rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
-.intro h1 { color: #fff; font-size: clamp(2.25rem, 1.2rem + 3.2vw, 4rem); line-height: 1.08; }
+.intro h1 { color: #fff; font-size: clamp(2.25rem, 1.2rem + 3.2vw, 3.5rem); line-height: 1.08; }
 .intro h1 span {
   display: block;
   width: fit-content;

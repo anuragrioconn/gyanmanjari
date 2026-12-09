@@ -23,9 +23,9 @@
     <link rel="stylesheet" href="css/programs.css" />
     <link rel="stylesheet" href="css/campus.css" />
     <link rel="stylesheet" href="css/experience.css" />
-    <link rel="stylesheet" href="css/gallery.css">
-    <link rel="stylesheet" href="css/faq.css">
-    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/gallery.css" />
+    <link rel="stylesheet" href="css/faq.css" />
+    <link rel="stylesheet" href="css/footer.css" />
 
     <script>
       document.documentElement.classList.add("js");
@@ -96,11 +96,11 @@
           <!-- INTRO CONTENT -->
           <div class="intro__copy">
             <p class="intro__eyebrow">
-              Gyanmanjari Science Aptitude Test (GMSAT)
+              Your journey to Class 11 Science begins here!
             </p>
 
             <h1 id="intro-title">
-              Your journey to <span>Class 11 Science</span> begins here!
+              Gyanmanjari Science Aptitude Test <span>(GMSAT)</span>
             </h1>
 
             <p class="intro__lead">
@@ -120,6 +120,7 @@
           </div>
 
           <!-- REGISTRATION FORM -->
+          
           <form
             class="reg"
             id="register"
@@ -132,7 +133,7 @@
 
             <div class="reg__row">
               <label class="reg__field">
-                Student name
+                Student Name
 
                 <input
                   name="student"
@@ -147,16 +148,16 @@
               </label>
 
               <label class="reg__field">
-                Parent mobile number
+                Phone Number
 
                 <input
                   name="mobile"
                   type="tel"
                   inputmode="numeric"
-                  autocomplete="tel-national"
+                  autocomplete="tel"
                   required
-                  maxlength="16"
-                  placeholder="10-digit number"
+                  maxlength="10"
+                  pattern="[6-9][0-9]{9}"
                   aria-describedby="err-mobile"
                 />
 
@@ -166,28 +167,73 @@
 
             <div class="reg__row">
               <label class="reg__field">
-                Medium
+                Email ID
 
-                <select name="medium" required aria-describedby="err-medium">
-                  <option value="">Select</option>
-                  <option value="English">English</option>
-                  <option value="Gujarati">Gujarati</option>
-                </select>
+                <input
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  required
+                  maxlength="100"
+                  aria-describedby="err-email"
+                />
 
-                <small id="err-medium" class="reg__error"></small>
+                <small id="err-email" class="reg__error"></small>
               </label>
 
               <label class="reg__field">
-                Group
+                City
 
-                <select name="group" required aria-describedby="err-group">
-                  <option value="">Select</option>
-                  <option value="A">A (Maths)</option>
-                  <option value="B">B (Biology)</option>
-                  <option value="AB">Both</option>
+                <input
+                  name="city"
+                  type="text"
+                  autocomplete="address-level2"
+                  required
+                  maxlength="60"
+                  aria-describedby="err-city"
+                />
+
+                <small id="err-city" class="reg__error"></small>
+              </label>
+            </div>
+
+            <div class="reg__row">
+              <label class="reg__field">
+                Current Standard
+
+                <select
+                  name="current_standard"
+                  required
+                  aria-describedby="err-standard"
+                >
+                  <option value="">Select standard</option>
+                  <option value="8">8th Standard</option>
+                  <option value="9">9th Standard</option>
+                  <option value="10">10th Standard</option>
+                  <option value="11">11th Standard</option>
+                  <option value="12">12th Standard</option>
+                  <option value="12-passed">12th Passed</option>
                 </select>
 
-                <small id="err-group" class="reg__error"></small>
+                <small id="err-standard" class="reg__error"></small>
+              </label>
+
+              <label class="reg__field">
+                Registration For
+
+                <select
+                  name="registration_for"
+                  required
+                  aria-describedby="err-registration"
+                >
+                  <option value="">Select registration</option>
+                  <option value="GMSAT">GMSAT</option>
+                  <option value="Class 11 Admission">Class 11 Admission</option>
+                  <option value="Class 12 Admission">Class 12 Admission</option>
+                  <option value="Other">Other</option>
+                </select>
+
+                <small id="err-registration" class="reg__error"></small>
               </label>
             </div>
 
@@ -202,16 +248,17 @@
             />
 
             <button class="gm-btn gm-btn--primary reg__submit" type="submit">
-              Register for GMSAT today
+              Register Now
             </button>
 
             <p class="reg__note">
               By registering, you agree to be contacted by Gyanmanjari Vidyapith
-              about GMSAT.
+              regarding admissions and GMSAT.
             </p>
 
             <p class="reg__status" role="status" aria-live="polite"></p>
           </form>
+
         </div>
 
         <!-- =====================================
@@ -365,42 +412,6 @@
       </section>
 
       <!-- =====================================
-             ADMISSION PROCESS
-        ====================================== -->
-
-      <section class="process" id="process" aria-labelledby="process-title">
-        <div class="gm-container">
-          <h2 id="process-title">How admission works</h2>
-
-          <ol>
-            <li>
-              <b aria-hidden="true">1</b>
-
-              <p>
-                GMSAT is conducted every Sunday for students aspiring to pursue
-                science.
-              </p>
-            </li>
-
-            <li>
-              <b aria-hidden="true">2</b>
-
-              <p>
-                Students who qualify are invited for a campus visit and personal
-                interview.
-              </p>
-            </li>
-
-            <li>
-              <b aria-hidden="true">3</b>
-
-              <p>Successful candidates are then offered admission.</p>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <!-- =====================================
      SECTION 2: ABOUT GYANMANJARI
 ====================================== -->
       <!-- Section 2: About -->
@@ -435,12 +446,6 @@
             <p class="about__since"><span>Established</span><b>2006</b></p>
           </div>
         </div>
-
-        <ul class="about__pillars gm-container">
-          <li class="reveal">Board education</li>
-          <li class="reveal">Competitive exam preparation</li>
-          <li class="reveal">Residential care</li>
-        </ul>
       </section>
 
       <!-- Section 3: Academic Programs -->
@@ -776,113 +781,336 @@
       <section class="faq" id="faq" aria-labelledby="faq-title">
         <div class="gm-container faq__layout">
           <div class="faq__intro reveal">
-            <p class="gm-eyebrow">FAQs</p>
             <h2 id="faq-title">Frequently Asked Questions</h2>
-            <p>Quick answers about GMSAT, streams, the campus and how to apply.</p>
+            <p>
+              Quick answers about GMSAT, streams, the campus and how to apply.
+            </p>
             <div class="faq__help">
               <strong>Ready to apply?</strong>
               <span>Register for GMSAT, held every Sunday.</span>
-              <a class="gm-btn gm-btn--primary" href="#register">Register for GMSAT today</a>
+              <a class="gm-btn gm-btn--primary" href="#register"
+                >Register for GMSAT today</a
+              >
             </div>
           </div>
 
           <div class="faq__list reveal">
             <details class="faq__item" name="faq" open>
-              <summary><span class="faq__num">01</span><span class="faq__q">What is GMSAT?</span><span class="faq__icon" aria-hidden="true"></span></summary>
-              <p>GMSAT stands for Gyanmanjari Science Aptitude Test. This is an entrance examination for students seeking admission to 11th science at Gyanmanjari Vidyapith.</p>
+              <summary>
+                <span class="faq__num">01</span
+                ><span class="faq__q">What is GMSAT?</span
+                ><span class="faq__icon" aria-hidden="true"></span>
+              </summary>
+              <p>
+                GMSAT stands for Gyanmanjari Science Aptitude Test. This is an
+                entrance examination for students seeking admission to 11th
+                science at Gyanmanjari Vidyapith.
+              </p>
             </details>
             <details class="faq__item" name="faq">
-              <summary><span class="faq__num">02</span><span class="faq__q">Which streams are available at Gyanmanjari Vidyapith?</span><span class="faq__icon" aria-hidden="true"></span></summary>
-              <p>Students can opt for Group A (Mathematics) and Group B (Biology), or both, depending on the student's area of interest and future career goal.</p>
+              <summary>
+                <span class="faq__num">02</span
+                ><span class="faq__q"
+                  >Which streams are available at Gyanmanjari Vidyapith?</span
+                ><span class="faq__icon" aria-hidden="true"></span>
+              </summary>
+              <p>
+                Students can opt for Group A (Mathematics) and Group B
+                (Biology), or both, depending on the student's area of interest
+                and future career goal.
+              </p>
             </details>
             <details class="faq__item" name="faq">
-              <summary><span class="faq__num">03</span><span class="faq__q">Does Gyanmanjari offer integrated preparation for competitive examinations?</span><span class="faq__icon" aria-hidden="true"></span></summary>
-              <p>Yes. We combine the academic syllabus along with special coaching for NEET-UG, JEE Main, JEE Advanced and GUJCET.</p>
+              <summary>
+                <span class="faq__num">03</span
+                ><span class="faq__q"
+                  >Does Gyanmanjari offer integrated preparation for competitive
+                  examinations?</span
+                ><span class="faq__icon" aria-hidden="true"></span>
+              </summary>
+              <p>
+                Yes. We combine the academic syllabus along with special
+                coaching for NEET-UG, JEE Main, JEE Advanced and GUJCET.
+              </p>
             </details>
             <details class="faq__item" name="faq">
-              <summary><span class="faq__num">04</span><span class="faq__q">Are classes available in English and Gujarati medium?</span><span class="faq__icon" aria-hidden="true"></span></summary>
+              <summary>
+                <span class="faq__num">04</span
+                ><span class="faq__q"
+                  >Are classes available in English and Gujarati medium?</span
+                ><span class="faq__icon" aria-hidden="true"></span>
+              </summary>
               <p>Yes.</p>
             </details>
             <details class="faq__item" name="faq">
-              <summary><span class="faq__num">05</span><span class="faq__q">What academic support do students receive?</span><span class="faq__icon" aria-hidden="true"></span></summary>
-              <p>Students benefit from structured classroom learning, laboratory sessions, regular assessments and competitive exam preparations.</p>
+              <summary>
+                <span class="faq__num">05</span
+                ><span class="faq__q"
+                  >What academic support do students receive?</span
+                ><span class="faq__icon" aria-hidden="true"></span>
+              </summary>
+              <p>
+                Students benefit from structured classroom learning, laboratory
+                sessions, regular assessments and competitive exam preparations.
+              </p>
             </details>
             <details class="faq__item" name="faq">
-              <summary><span class="faq__num">06</span><span class="faq__q">Does Gyanmanjari Vidyapith provide hostel facilities?</span><span class="faq__icon" aria-hidden="true"></span></summary>
-              <p>Ishavasyam Campus offers residential facilities with separate accommodation for boys and girls, supported by 24/7 warden supervision.</p>
+              <summary>
+                <span class="faq__num">06</span
+                ><span class="faq__q"
+                  >Does Gyanmanjari Vidyapith provide hostel facilities?</span
+                ><span class="faq__icon" aria-hidden="true"></span>
+              </summary>
+              <p>
+                Ishavasyam Campus offers residential facilities with separate
+                accommodation for boys and girls, supported by 24/7 warden
+                supervision.
+              </p>
             </details>
             <details class="faq__item" name="faq">
-              <summary><span class="faq__num">07</span><span class="faq__q">What dining facilities are available for residential students?</span><span class="faq__icon" aria-hidden="true"></span></summary>
-              <p>Students are provided with three vegetarian meals and refreshments daily, prepared in a hygienic environment.</p>
+              <summary>
+                <span class="faq__num">07</span
+                ><span class="faq__q"
+                  >What dining facilities are available for residential
+                  students?</span
+                ><span class="faq__icon" aria-hidden="true"></span>
+              </summary>
+              <p>
+                Students are provided with three vegetarian meals and
+                refreshments daily, prepared in a hygienic environment.
+              </p>
             </details>
             <details class="faq__item" name="faq">
-              <summary><span class="faq__num">08</span><span class="faq__q">What facilities are available at Ishavasyam Campus?</span><span class="faq__icon" aria-hidden="true"></span></summary>
-              <p>Apart from hostels, the campus comprises modern classrooms, CBT labs and Physics, Chemistry and Biology labs.</p>
+              <summary>
+                <span class="faq__num">08</span
+                ><span class="faq__q"
+                  >What facilities are available at Ishavasyam Campus?</span
+                ><span class="faq__icon" aria-hidden="true"></span>
+              </summary>
+              <p>
+                Apart from hostels, the campus comprises modern classrooms, CBT
+                labs and Physics, Chemistry and Biology labs.
+              </p>
             </details>
             <details class="faq__item" name="faq">
-              <summary><span class="faq__num">09</span><span class="faq__q">What sports facilities are available on campus?</span><span class="faq__icon" aria-hidden="true"></span></summary>
-              <p>We have a multi-sport field in campus, with provisions for cricket, running track, pickleball, and more.</p>
+              <summary>
+                <span class="faq__num">09</span
+                ><span class="faq__q"
+                  >What sports facilities are available on campus?</span
+                ><span class="faq__icon" aria-hidden="true"></span>
+              </summary>
+              <p>
+                We have a multi-sport field in campus, with provisions for
+                cricket, running track, pickleball, and more.
+              </p>
             </details>
             <details class="faq__item" name="faq">
-              <summary><span class="faq__num">10</span><span class="faq__q">How can I apply for admission to 11th Science?</span><span class="faq__icon" aria-hidden="true"></span></summary>
-              <p>To register for GMSAT, fill out the application form and register yourself.</p>
+              <summary>
+                <span class="faq__num">10</span
+                ><span class="faq__q"
+                  >How can I apply for admission to 11th Science?</span
+                ><span class="faq__icon" aria-hidden="true"></span>
+              </summary>
+              <p>
+                To register for GMSAT, fill out the application form and
+                register yourself.
+              </p>
             </details>
           </div>
         </div>
 
         <!-- Lets Google show these questions in search results. Keep it in sync with the text above -->
         <script type="application/ld+json">
-        {
-          "@context": "https://schema.org",
-          "@type": "FAQPage",
-          "mainEntity": [
-            { "@type": "Question", "name": "What is GMSAT?", "acceptedAnswer": { "@type": "Answer", "text": "GMSAT stands for Gyanmanjari Science Aptitude Test. This is an entrance examination for students seeking admission to 11th science at Gyanmanjari Vidyapith." } },
-            { "@type": "Question", "name": "Which streams are available at Gyanmanjari Vidyapith?", "acceptedAnswer": { "@type": "Answer", "text": "Students can opt for Group A (Mathematics) and Group B (Biology), or both, depending on the student's area of interest and future career goal." } },
-            { "@type": "Question", "name": "Does Gyanmanjari offer integrated preparation for competitive examinations?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. We combine the academic syllabus along with special coaching for NEET-UG, JEE Main, JEE Advanced and GUJCET." } },
-            { "@type": "Question", "name": "Are classes available in English and Gujarati medium?", "acceptedAnswer": { "@type": "Answer", "text": "Yes." } },
-            { "@type": "Question", "name": "What academic support do students receive?", "acceptedAnswer": { "@type": "Answer", "text": "Students benefit from structured classroom learning, laboratory sessions, regular assessments and competitive exam preparations." } },
-            { "@type": "Question", "name": "Does Gyanmanjari Vidyapith provide hostel facilities?", "acceptedAnswer": { "@type": "Answer", "text": "Ishavasyam Campus offers residential facilities with separate accommodation for boys and girls, supported by 24/7 warden supervision." } },
-            { "@type": "Question", "name": "What dining facilities are available for residential students?", "acceptedAnswer": { "@type": "Answer", "text": "Students are provided with three vegetarian meals and refreshments daily, prepared in a hygienic environment." } },
-            { "@type": "Question", "name": "What facilities are available at Ishavasyam Campus?", "acceptedAnswer": { "@type": "Answer", "text": "Apart from hostels, the campus comprises modern classrooms, CBT labs and Physics, Chemistry and Biology labs." } },
-            { "@type": "Question", "name": "What sports facilities are available on campus?", "acceptedAnswer": { "@type": "Answer", "text": "We have a multi-sport field in campus, with provisions for cricket, running track, pickleball, and more." } },
-            { "@type": "Question", "name": "How can I apply for admission to 11th Science?", "acceptedAnswer": { "@type": "Answer", "text": "To register for GMSAT, fill out the application form and register yourself." } }
-          ]
-        }
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "What is GMSAT?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "GMSAT stands for Gyanmanjari Science Aptitude Test. This is an entrance examination for students seeking admission to 11th science at Gyanmanjari Vidyapith."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which streams are available at Gyanmanjari Vidyapith?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Students can opt for Group A (Mathematics) and Group B (Biology), or both, depending on the student's area of interest and future career goal."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Gyanmanjari offer integrated preparation for competitive examinations?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. We combine the academic syllabus along with special coaching for NEET-UG, JEE Main, JEE Advanced and GUJCET."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are classes available in English and Gujarati medium?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Yes." }
+              },
+              {
+                "@type": "Question",
+                "name": "What academic support do students receive?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Students benefit from structured classroom learning, laboratory sessions, regular assessments and competitive exam preparations."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Does Gyanmanjari Vidyapith provide hostel facilities?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Ishavasyam Campus offers residential facilities with separate accommodation for boys and girls, supported by 24/7 warden supervision."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What dining facilities are available for residential students?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Students are provided with three vegetarian meals and refreshments daily, prepared in a hygienic environment."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What facilities are available at Ishavasyam Campus?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Apart from hostels, the campus comprises modern classrooms, CBT labs and Physics, Chemistry and Biology labs."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "What sports facilities are available on campus?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "We have a multi-sport field in campus, with provisions for cricket, running track, pickleball, and more."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How can I apply for admission to 11th Science?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "To register for GMSAT, fill out the application form and register yourself."
+                }
+              }
+            ]
+          }
         </script>
       </section>
 
       <footer class="footer">
         <div class="gm-container footer__row">
-          <a class="footer__logo" href="#top" aria-label="Gyanmanjari Vidyapith, back to top">
-            <img src="assets/logo.png" alt="Gyanmanjari Vidyapith" width="488" height="402">
+          <a
+            class="footer__logo"
+            href="#top"
+            aria-label="Gyanmanjari Vidyapith, back to top"
+          >
+            <img
+              src="assets/Footer Logo.png"
+              alt="Gyanmanjari Vidyapith"
+              width="488"
+              height="402"
+            />
           </a>
 
           <address class="footer__contact">
             <p>
               <span>Kalvibid, Bhavnagar - 364002, Gujarat, India</span>
-              <a href="https://www.google.com/maps/search/?api=1&amp;query=Gyanmanjari+Vidyapith+Kalvibid+Bhavnagar+364002" target="_blank" rel="noopener">View on map<span class="sr-only"> (Kalvibid)</span></a>
+              <a
+                href="https://www.google.com/maps/search/?api=1&amp;query=Gyanmanjari+Vidyapith+Kalvibid+Bhavnagar+364002"
+                target="_blank"
+                rel="noopener"
+                >View on map<span class="sr-only"> (Kalvibid)</span></a
+              >
             </p>
             <p>
               <span>Sartanpar, Bhavnagar - 364050, Gujarat, India</span>
-              <a href="https://www.google.com/maps/search/?api=1&amp;query=Gyanmanjari+Sartanpar+Bhavnagar+364050" target="_blank" rel="noopener">View on map<span class="sr-only"> (Sartanpar)</span></a>
+              <a
+                href="https://www.google.com/maps/search/?api=1&amp;query=Gyanmanjari+Sartanpar+Bhavnagar+364050"
+                target="_blank"
+                rel="noopener"
+                >View on map<span class="sr-only"> (Sartanpar)</span></a
+              >
             </p>
           </address>
 
           <div class="footer__reach">
             <p class="footer__label">Admission inquiry</p>
-            <a href="tel:+919429292063">94292 92063 <small>Ishavasyam Campus</small></a>
-            <a href="tel:+919099941251">90999 41251 <small>Gyanmanjari Vidyapith</small></a>
-            <a href="mailto:gyanmanjaribvn@gmail.com">gyanmanjaribvn@gmail.com</a>
+            <a href="tel:+919429292063"
+              >94292 92063 <small>Ishavasyam Campus</small></a
+            >
+            <a href="tel:+919099941251"
+              >90999 41251 <small>Gyanmanjari Vidyapith</small></a
+            >
+            <a href="mailto:gyanmanjaribvn@gmail.com"
+              >gyanmanjaribvn@gmail.com</a
+            >
           </div>
 
           <ul class="footer__social" aria-label="Follow Gyanmanjari Vidyapith">
-            <li><a href="https://www.facebook.com/share/1BsyTKg2wi/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21z"/></svg></a></li>
-            <li><a href="https://www.instagram.com/gyanmanjari.vidyapith/?hl=en" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3zm0 1.8A2.7 2.7 0 0 0 4.8 7.5v9a2.7 2.7 0 0 0 2.7 2.7h9a2.7 2.7 0 0 0 2.7-2.7v-9a2.7 2.7 0 0 0-2.7-2.7zM12 7.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 1.8a2.7 2.7 0 1 0 0 5.4 2.7 2.7 0 0 0 0-5.4zm4.9-2.6a1.05 1.05 0 1 1 0 2.1 1.05 1.05 0 0 1 0-2.1z"/></svg></a></li>
-            <li><a href="https://in.linkedin.com/company/gyanmanjari-vidyapith" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 8.6h3V19h-3zM6.7 4a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10.3 8.6h2.9V10c.4-.8 1.4-1.6 3-1.6 3 0 3.6 2 3.6 4.6V19h-3v-5.4c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V19h-3z"/></svg></a></li>
-            <li><a href="https://www.youtube.com/@gyanmanjari2006" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"/></svg></a></li>
+            <li>
+              <a
+                href="https://www.facebook.com/share/1BsyTKg2wi/"
+                target="_blank"
+                rel="noopener"
+                aria-label="Facebook"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H7.9v3h2.6V21z"
+                  /></svg
+              ></a>
+            </li>
+            <li>
+              <a
+                href="https://www.instagram.com/gyanmanjari.vidyapith/?hl=en"
+                target="_blank"
+                rel="noopener"
+                aria-label="Instagram"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3zm0 1.8A2.7 2.7 0 0 0 4.8 7.5v9a2.7 2.7 0 0 0 2.7 2.7h9a2.7 2.7 0 0 0 2.7-2.7v-9a2.7 2.7 0 0 0-2.7-2.7zM12 7.5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zm0 1.8a2.7 2.7 0 1 0 0 5.4 2.7 2.7 0 0 0 0-5.4zm4.9-2.6a1.05 1.05 0 1 1 0 2.1 1.05 1.05 0 0 1 0-2.1z"
+                  /></svg
+              ></a>
+            </li>
+            <li>
+              <a
+                href="https://in.linkedin.com/company/gyanmanjari-vidyapith"
+                target="_blank"
+                rel="noopener"
+                aria-label="LinkedIn"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M5.2 8.6h3V19h-3zM6.7 4a1.75 1.75 0 1 1 0 3.5 1.75 1.75 0 0 1 0-3.5zM10.3 8.6h2.9V10c.4-.8 1.4-1.6 3-1.6 3 0 3.6 2 3.6 4.6V19h-3v-5.4c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V19h-3z"
+                  /></svg
+              ></a>
+            </li>
+            <li>
+              <a
+                href="https://www.youtube.com/@gyanmanjari2006"
+                target="_blank"
+                rel="noopener"
+                aria-label="YouTube"
+                ><svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2C2 8.8 2 12 2 12s0 3.2.4 4.8a2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8c.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3z"
+                  /></svg
+              ></a>
+            </li>
           </ul>
         </div>
-        <p class="footer__legal gm-container">&copy; <span id="year">2026</span> Gyanmanjari Vidyapith. All rights reserved.</p>
+        <p class="footer__legal gm-container">
+          &copy; <span id="year">2026</span> Gyanmanjari Vidyapith. All rights
+          reserved.
+        </p>
       </footer>
     </main>
 
@@ -909,15 +1137,15 @@
       <img id="lightboxImage" src="" alt="" />
     </div>
 
-      <dialog class="lightbox" aria-label="Campus photo viewer">
-    <figure>
-      <img alt="">
-      <figcaption></figcaption>
-    </figure>
-    <button type="button" class="lightbox__close" aria-label="Close">&times;</button>
-    <button type="button" class="lightbox__prev" aria-label="Previous photo">&larr;</button>
-    <button type="button" class="lightbox__next" aria-label="Next photo">&rarr;</button>
-  </dialog>
+    <dialog class="lightbox" aria-label="Campus photo viewer">
+      <figure>
+        <img alt="">
+        <figcaption></figcaption>
+      </figure>
+      <button type="button" class="lightbox__close" aria-label="Close">&times;</button>
+      <button type="button" class="lightbox__prev" aria-label="Previous photo">&larr;</button>
+      <button type="button" class="lightbox__next" aria-label="Next photo">&rarr;</button>
+    </dialog>
 
     <!-- JAVASCRIPT -->
     <script src="js/main.js" defer></script>
