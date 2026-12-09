@@ -619,10 +619,10 @@
 
   // Swap src for the real photos when you have them (keep category names the same)
   const PHOTOS = [
-    ['academic', 'Academic block', 'assets/gallery/Academic Block.webp'], ['sports', 'Sports Ground', 'assets/gallery/Sports Ground.webp'], ['labs', 'Physics laboratory', 'assets/gallery/Physics Lab.webp'],
-    ['residential', 'Residential rooms', 'assets/gallery/Residential Rooms.webp'], ['classrooms', 'Smart classroom', 'assets/gallery/Smart Classroom.webp'], ['dining', 'Dining hall', 'assets/gallery/Dinning Hall.webp'],
-    ['academic', 'Library and study area', 'assets/gallery/Reading Room.webp'], ['labs', 'Chemistry laboratory', 'assets/gallery/Chemistry Hall.webp'], ['sports', 'Cricket Ground', 'assets/gallery/Cricket Turf.webp'],
-    ['classrooms', 'Lecture hall', 'assets/gallery/Lecture Hall.webp'], ['residential', 'Hostel Common Room', 'assets/gallery/Hostel Common Room.webp'], ['dining', 'Hygienic kitchen', 'assets/gallery/Hygenic Kitchen.webp'],
+    ['academic', 'Academic block', '/assets/gallery/Academic Block.webp'], ['sports', 'Sports Ground', '/assets/gallery/Sports Ground.webp'], ['labs', 'Physics laboratory', 'assets/gallery/Physics Lab.webp'],
+    ['residential', 'Residential rooms', '/assets/gallery/Residential Rooms.webp'], ['classrooms', 'Smart classroom', '/assets/gallery/Smart Classroom.webp'], ['dining', 'Dining hall', '/assets/gallery/Dinning Hall.webp'],
+    ['academic', 'Library and study area', '/assets/gallery/Reading Room.webp'], ['labs', 'Chemistry laboratory', '/assets/gallery/Chemistry Hall.webp'], ['sports', 'Cricket Ground', '/assets/gallery/Cricket Turf.webp'],
+    ['classrooms', 'Lecture hall', '/assets/gallery/Lecture Hall.webp'], ['residential', 'Hostel Common Room', '/assets/gallery/Hostel Common Room.webp'], ['dining', 'Hygienic kitchen', '/assets/gallery/Hygenic Kitchen.webp'],
   ];
   // Placeholder pictures drawn in code. Replace with e.g. `assets/gallery/lab-1.webp` per photo
   const COLORS = { academic: ['#3f4b9d', '#1a2238'], labs: ['#da2128', '#5a1020'], classrooms: ['#f47929', '#9a5518'], residential: ['#3f4b9d', '#da2128'], dining: ['#f47929', '#da2128'], sports: ['#1a2238', '#3f4b9d'] };
